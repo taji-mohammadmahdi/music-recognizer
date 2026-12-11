@@ -3,7 +3,7 @@
 import asyncio
 import logging
 
-from src.config import MUSIC_DIR
+from src.config import MUSIC_DIR, SUPPORTED_EXTENSIONS
 from src.output import save_results
 from src.recognizer import recognize_files
 
@@ -21,10 +21,7 @@ async def main() -> int:
 
     audio_files = sorted(
         path for path in MUSIC_DIR.iterdir()
-        if path.is_file() and path.suffix.lower() in {
-            ".mp3", ".m4a", ".aac", ".wav", ".flac",
-            ".ogg", ".opus", ".mp4", ".webm",
-        }
+        if path.is_file() and path.suffix.lower() in SUPPORTED_EXTENSIONS
     )
 
     if not audio_files:
